@@ -126,3 +126,7 @@ end $$;
 -- Índices para FKs de auditoría frecuentes
 create index lider_red_idx on public.lider (red_id);
 create index lider_persona_idx on public.lider (persona_id);
+
+-- Las funciones de triggers no deben poder llamarse vía API
+revoke execute on function public.tg_nuevo_usuario(), public.tg_perfil_control(), public.tg_auditoria(), public.tg_lider_codigo(), public.tg_persona_red(), public.tg_asistencia_valida(), public.tg_borrado_definitivo() from authenticated, anon, public;
+alter default privileges in schema public revoke execute on functions from anon;
